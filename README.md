@@ -93,6 +93,68 @@ AI agent lifecycle hooks for safety and quality:
 
 Hooks run automatically and require a Cursor restart after installation. Check the Hooks tab in Cursor Settings to debug.
 
+### Agent Skills
+
+Agent skills are specialized instruction sets that provide the AI with deep knowledge and specific procedures for complex tasks. Think of them as "plugins" for your AI agent's brain that ensure expert-level handling of specific domains.
+
+**How to apply them:**
+Simply ask the agent to use a specific skill (e.g., "Use the mobile-perf skill to analyze this component") or let the agent autonomously select the relevant skill based on your task.
+
+**Example skills included in `skills/`:**
+- **api-expert**: Standards for API route implementation and data fetching
+- **change-writer**: Structured format for generating changelogs and commit messages
+- **mobile-perf**: React Native performance profiling and optimization techniques
+- **navigation-architect**: Deep knowledge of Expo Router and navigation patterns
+- **security-audit**: Comprehensive security checklist for mobile apps
+
+#### Recommended Skills
+
+We recommend enhancing your agent with these external skill sets:
+
+- **React Native Skills**: [callstackincubator/agent-skills](https://github.com/callstackincubator/agent-skills) - Specialized skills for React Native development
+- **React Skills**: [vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills/) - Vercel's engineering best practices
+- **Architecture Decision Records**: [ADR Skill](https://github.com/wshobson/agents/blob/main/plugins/documentation-generation/skills/architecture-decision-records/SKILL.md) - For documenting architectural choices
+- **Agent Memory**: [Agent Memory](https://github.com/yamadashy/repomix/blob/main/.claude/skills/agent-memory/SKILL.md) - Techniques for maintaining long-term context
+
+### Installation
+
+You can install skills at the **Project Level** or **System Level** (bigger-picture rules).
+
+#### 1. Project Level (Recommended)
+This makes the skills available to everyone working on the project and ensures consistent behavior across the team.
+
+-   **Location:** `.claude/skills/`, `.cursor/skills/` or `.opencode/skills/` 
+-   **Purpose:** Skills specific to the project's tech stack (e.g., `api-expert`, `navigation-architect`) or shared team workflows.
+-   **Setup:**
+    ```bash
+    mkdir skills
+    # Copy specific skills
+    cp -r path/to/agent-rules/skills/mobile-perf ./skills/
+    ```
+
+#### 2. System Level
+Use this for generic skills you want to use across multiple projects without cluttering each repository.
+
+-   **Location:** A central directory like `~/.cursor/skills/`,  `~/.claude/skills/` or  `~/.config/opencode/skills/` 
+-   **Purpose:** Generic tools you use everywhere
+-   **Setup:**
+    1.  Create a central folder (if not exists)
+    2.  Clone or copy skills there.
+
+### Configuration by Tool
+
+-   **Cursor**:
+    -   **Project Level:** Cursor will index the `./skills/` folder automatically.
+    -   **System Level:** Add the folder to your "Codebase" in settings or reference files using `@` (default  `~/.cursor/skills/`).
+    -   **Tip:** Add a rule in `.cursor/rules` explicitly telling the agent: *"Always check `./skills/` for relevant capabilities before starting a task."*
+-   **Claude Code**:
+    -   **Project Level:** Ensure the `.claude/skills/` directory is included in your context.
+    -   **System Level:** You must pass the skill file path argument when running Claude or add it to the context manually.
+    -   **Config:** make sure `skills/` is **not** ignored.
+-   **OpenCode**:
+    -   **Project Level:** OpenCode agents automatically scan the project root for a `skills/` directory and parse `SKILL.md` files.
+    -   **System Level:** Configuration depends on the specific OpenCode runtime environment.
+
 ## Usage
 
 ### With Cursor AI
