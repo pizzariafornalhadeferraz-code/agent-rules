@@ -103,8 +103,10 @@ Simply ask the agent to use a specific skill (e.g., "Use the mobile-perf skill t
 **Example skills included in `skills/`:**
 - **api-expert**: Standards for API route implementation and data fetching
 - **change-writer**: Structured format for generating changelogs and commit messages
+- **doc-sync**: Maintains synchronization between code, AGENTS.md, and other docs
 - **mobile-perf**: React Native performance profiling and optimization techniques
 - **navigation-architect**: Deep knowledge of Expo Router and navigation patterns
+- **opinion-critic**: Provides critical feedback and architectural alternatives
 - **security-audit**: Comprehensive security checklist for mobile apps
 
 #### Recommended Skills

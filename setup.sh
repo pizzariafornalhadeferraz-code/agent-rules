@@ -97,7 +97,7 @@ if [ -n "$rules_files" ]; then
         download_file "$REPO_URL/.cursor/rules/$file" ".cursor/rules/$file"
     done <<< "$rules_files"
 else
-    echo -e "${RED}❌ Failed to fetch commands list${NC}"s
+    echo -e "${RED}❌ Failed to fetch rules list${NC}"
 fi
 
 # Download .cursor/commands files
